@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./backend
+    container_name: predictwallet-api
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./backend/predictwallet.db:/app/predictwallet.db
+      - ./backend/chroma_db:/app/chroma_db
+      - ./backend/ml/artifacts:/app/ml/artifacts
+    environment:
+      - LLM_BASE_URL=http://host.docker.internal:11434
+      - LLM_MODEL_NAME=llama3.1:8b
+      - LLM_API_KEY=unused
+      - DATABASE_URL=sqlite:///./predictwallet.db
+    restart: unless-stopped
