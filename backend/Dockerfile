@@ -17,6 +17,8 @@ COPY . .
 # Create directories for data persistence
 RUN mkdir -p /app/chroma_db /app/ml/artifacts
 
-EXPOSE 5001
+# HuggingFace Spaces uses 7860, local uses 5001
+ENV PORT=7860
+EXPOSE ${PORT}
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "5001"]
+CMD uvicorn app.main:app --host 0.0.0.0 --port ${PORT}
